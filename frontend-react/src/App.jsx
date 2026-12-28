@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react'
 
+const API = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+
 function App() {
   const [transactions, setTransactions] = useState([])
   const [title, setTitle] = useState('')
@@ -7,7 +9,7 @@ function App() {
   const [type, setType] = useState('expense')
 
   const fetchData = async () => {
-    const res = await fetch('http://localhost:5000/api/transactions')
+    const res = await fetch(`${API}/api/transactions`)
     const data = await res.json()
     setTransactions(data)
   }
@@ -16,7 +18,7 @@ function App() {
 
   const addTransaction = async (e) => {
     e.preventDefault()
-    await fetch('http://localhost:5000/api/transactions', {
+    await fetch(`${API}/api/transactions`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ title, amount: Number(amount), type })
@@ -26,7 +28,7 @@ function App() {
   }
 
   const deleteTransaction = async (id) => {
-    await fetch(`http://localhost:5000/api/transactions/${id}`, { method: 'DELETE' })
+    await fetch(`${API}/api/transactions/${id}`, { method: 'DELETE' })
     fetchData()
   }
 
